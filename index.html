@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>record</title>
+    <meta charset="UTF-8">
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-color: rgb(252, 247, 247);
+        }
+        .kettei {
+            width: 20%;
+            font-size: 4vh;
+            border: 2px solid white;
+            padding: 1%;
+            background-color: white;
+            color: rgb(123, 207, 240);
+            border-radius: 20px;
+            box-shadow: 5px 5px 20px #99a0af;
+            position: relative;
+            transition: all 0.2s ease; /* 押したときの動きをなめらかに */
+            cursor: pointer;
+        }
+        .kettei:active {
+            top: 5px;
+        }
+        .day {
+            border-radius: 20px;
+            margin: 0;
+            width: 30vh;
+            height: 6vh;
+            padding: 1%;
+            font-size: 3vh;
+            background-color: white;
+            color: rgb(123, 207, 240);
+            box-shadow: 5px 5px 20px #99a0af;
+        }
+        .check {
+            color: #ffffff;
+            margin: 0; 
+            height: 8vh;
+            width: 10vh;
+            padding: 1vh;
+            box-shadow: 5px 5px 20px #99a0af;
+            border-radius: 20px;
+            cursor: pointer;
+        }
+        .title {
+            border: none;
+            width: 30vh;
+            height: 7vh;
+            box-shadow: 5px 5px 20px #99a0af;
+            border-radius: 20px;
+            font-size: 4vh;
+            padding: 1%;
+        }
+        .main {
+            overflow: hidden;/*余っている縦のスペースをすべて使う*/
+            background-color: white;
+            border-radius: 20px;
+            border: 2px solid white;
+            display: flex;          
+            flex-direction: column;    /* ← 縦並びにする */
+            justify-content: flex-start;  /* ← 上寄せにする */
+            align-items: flex-start;    
+            gap: 0vh 1vh;              /* ← 2つの箱の間のすき間（お好みで調整してください） */
+            width: 80%;
+            min-height: 40%;
+            box-shadow: 10px 10px 30px #99a0af;
+        }
+        .main_yoko {
+            width: 100%;
+            display: flex;
+            flex-direction: row;
+            align-items: flex-start;
+            position: relative;/*手間にだす*/
+            gap: 0vh 1.5vh;
+        }
+        .up {
+            display: flex;
+            justify-content: center;
+            background-color: white;
+            width: 50%;
+            height: 15vh;
+            position: absolute;
+            top: -20px;
+            border: 2px solid white; /* ← これを追加するとtextareaと同じグレーの枠線がつきます */
+            border-radius: 20px;
+            box-shadow: 10px 10px 30px #99a0af;
+        }
+        .preserve {
+            margin: 5vh 0vh 0vh 5vh;
+            width: 15vh;
+            height: 8vh;
+            font-size: 5vh;
+            background-color: white;
+            color:rgb(123, 207, 240);
+            border-radius: 20px;
+            border: none;
+            box-shadow: 5px 5px 20px #99a0af;
+            position: relative;
+            transition: all 0.2s ease; /* 押したときの動きをなめらかに */
+            cursor: pointer;
+        }
+        .preserve:active {
+            top: 5px;
+        }
+        .settei {
+            box-shadow: 5px 5px 20px #99a0af;
+            margin: 5vh 0vh 0vh 5vh;
+            width: 15vh;
+            height: 8vh;
+            font-size: 5vh;
+            background-color: white;
+            color: rgb(123, 207, 240);
+            border-radius: 20px;
+            border: none;
+            position: relative;
+            transition: all 0.2s ease; /* 押したときの動きをなめらかに */
+            cursor: pointer;
+        }
+        .settei:active {
+            top: 5px;
+        }
+        .textarea {
+            box-sizing: border-box;/*右のみきれを直す*/
+            width: 100%;
+            overflow-y: hidden;
+            margin-top: 1vh;
+            width: 100%;
+            min-height: 30vh;
+            padding: 2%;
+            font-size: 6vh;
+            background-color: white;
+            color: black;
+            resize: none; /* ← これを追加すると右下のマークが消えます */
+            overflow: hidden; /* 右端のスクロールバーを消す */
+            overflow-y: auto;/*スクロール可*/
+            border-radius: 20px;
+            border: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="up">
+        <button class="preserve">+</button>
+        <button class="settei">⚙</button>
+    </div>
+    <div class="main">
+        <div class="main_yoko">
+            <textarea id="title" class="title">Title</textarea>
+            <h1 class="check"></h1>
+            <h1 class="day">Day 1</h1>
+            <button class="kettei">決定</button>
+        </div>
+        <textarea class="textarea"></textarea>
+    </div>
+    <script>
+        const textarea = document.querySelector('.textarea');
+        const preserveButton = document.querySelector('.preserve');
+        const day = document.querySelector('.day');
+        textarea.addEventListener('input', () => {    //文字が入力されたら//
+            textarea.style.height = 'auto';
+            textarea.style.height = textarea.scrollHeight + 'px'; // 中身の高さに合わせる
+        });
+        const kettei = document.querySelector(".kettei")
+        kettei.addEventListener("click", function(){
+            const now = new Date().toLocaleString('ja-JP');//日時を取得//
+            day.textContent = now
+        })
+    </script>
+</body>
+</html>
