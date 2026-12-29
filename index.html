@@ -11,6 +11,7 @@
             height: 100vh;
             margin: 0;
             background-color: rgb(252, 247, 247);
+            flex-wrap: wrap;
         }
         .kettei {
             width: 20%;
@@ -20,10 +21,13 @@
             background-color: white;
             color: rgb(123, 207, 240);
             border-radius: 20px;
-            box-shadow: 5px 5px 20px #99a0af;
+            box-shadow: 2px 2px 10px #99a0af;
             position: relative;
             transition: all 0.2s ease; /* 押したときの動きをなめらかに */
             cursor: pointer;
+        }
+        .kettei:hover{
+            opacity: 0.6;
         }
         .kettei:active {
             top: 5px;
@@ -37,7 +41,7 @@
             font-size: 3vh;
             background-color: white;
             color: rgb(123, 207, 240);
-            box-shadow: 5px 5px 20px #99a0af;
+            box-shadow: 2px 2px 10px #99a0af;
         }
         .check {
             color: #ffffff;
@@ -45,15 +49,18 @@
             height: 8vh;
             width: 10vh;
             padding: 1vh;
-            box-shadow: 5px 5px 20px #99a0af;
+            box-shadow: 2px 2px 10px #99a0af;
             border-radius: 20px;
             cursor: pointer;
+        }
+        .check:hover {
+            opacity: 0.6;
         }
         .title {
             border: none;
             width: 30vh;
             height: 7vh;
-            box-shadow: 5px 5px 20px #99a0af;
+            box-shadow: 2px 2px 10px #99a0af;
             border-radius: 20px;
             font-size: 4vh;
             padding: 1%;
@@ -106,6 +113,9 @@
             transition: all 0.2s ease; /* 押したときの動きをなめらかに */
             cursor: pointer;
         }
+        .preserve:hover {
+            opacity: 0.6;
+        }
         .preserve:active {
             top: 5px;
         }
@@ -123,15 +133,16 @@
             transition: all 0.2s ease; /* 押したときの動きをなめらかに */
             cursor: pointer;
         }
+        .settei:hover {
+            opacity: 0.6;
+        }
         .settei:active {
             top: 5px;
         }
         .textarea {
             box-sizing: border-box;/*右のみきれを直す*/
             width: 100%;
-            overflow-y: hidden;
             margin-top: 1vh;
-            width: 100%;
             min-height: 30vh;
             padding: 2%;
             font-size: 6vh;
@@ -140,8 +151,27 @@
             resize: none; /* ← これを追加すると右下のマークが消えます */
             overflow: hidden; /* 右端のスクロールバーを消す */
             overflow-y: auto;/*スクロール可*/
+            border-radius: 20px;    
+        }
+        .trash_box {
+            background-color: #ffffff;
+            font-size: 4vh;
+            margin: 0; 
+            height: 10vh;
+            width: 11vh;
+            padding: 1vh;
+            box-shadow: 2px 2px 10px #99a0af;
             border-radius: 20px;
+            cursor: pointer;
             border: none;
+            position: relative;
+            transition: all 0.2s ease; /* 押したときの動きをなめらかに */
+        }
+        .trash_box:hover {
+            opacity: 0.6;
+        }
+        .trash_box:active {
+            top: 5px;
         }
     </style>
 </head>
@@ -154,7 +184,8 @@
         <div class="main_yoko">
             <textarea id="title" class="title">Title</textarea>
             <h1 class="check"></h1>
-            <h1 class="day">Day 1</h1>
+            <h1 class="day">number 1</h1>
+            <button class="trash_box">🚮</button>
             <button class="kettei">決定</button>
         </div>
         <textarea class="textarea"></textarea>
@@ -167,11 +198,37 @@
             textarea.style.height = 'auto';
             textarea.style.height = textarea.scrollHeight + 'px'; // 中身の高さに合わせる
         });
-        const kettei = document.querySelector(".kettei")
+        const kettei = document.querySelector(".kettei");
         kettei.addEventListener("click", function(){
             const now = new Date().toLocaleString('ja-JP');//日時を取得//
             day.textContent = now
+            localStorage.setItem("text",textarea.value)
         })
+        /*check*/
+        const check = document.querySelector('.check');
+        check.addEventListener("click", function(){
+        });
+        /*消す*/
+        const main = document.querySelector('.main');
+        const preserve = document.querySelector('.preserve');
+        preserve.addEventListener("click", function(){
+            let copyed_main = main.cloneNode(true) /*copy*/
+            document.body.appendChild(copyed_main)/*peast*/
+            /*copyed_trash_box*/
+            const copyed_trash_box = copyed_main.querySelector('.trash_box');
+            copyed_trash_box.addEventListener("click", function(){
+                const copyed_main_teisu = document.querySelector('copyed_main')
+                copyed_main.remove()
+            /*kettei_copyed*/
+            const copyed_kettei = copyed_main.querySelector('.kettei');
+            const copyed_day = copyed_main.querySelector('.day');
+            copyed_day.textContent = now
+            });
+        });
+        const trash_box = document.querySelector('.trash_box')
+        trash_box.addEventListener("click", function(){
+            main.remove()
+        });
     </script>
 </body>
 </html>
